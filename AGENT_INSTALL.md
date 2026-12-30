@@ -2,9 +2,10 @@
 
 This file is for an AI agent or a careful user who must install VoxPaste on another Linux computer. Follow the steps in order. Each step has a check.
 
-Project: `https://github.com/jbraide/vox-paste`
+Install repository: `https://github.com/jbraide/vox-paste-install`
+Source code repository: `https://github.com/jbraide/vox-paste`
 
-Release file: `VoxPaste-0.2.0-x86_64.AppImage` (Linux x64).
+Release file in the install repository: `VoxPaste-0.2.0-x86_64.AppImage` (Linux x64).
 
 Tested desktop: Wayland with Pantheon (elementary OS). X11 desktops work with the same AppImage. Other architectures are not built.
 
@@ -46,7 +47,7 @@ command -v gsettings gdbus ydotool wtype xdotool
 Use the GitHub CLI if it is installed and signed in:
 
 ```bash
-gh release download v0.2.0 --repo jbraide/vox-paste --pattern 'VoxPaste-*.AppImage*' --dir "$HOME/Downloads"
+gh release download v0.2.0 --repo jbraide/vox-paste-install --pattern 'VoxPaste-*.AppImage*' --dir "$HOME/Downloads"
 ```
 
 Or use curl for the public release:
@@ -54,9 +55,9 @@ Or use curl for the public release:
 ```bash
 mkdir -p "$HOME/Downloads"
 curl -L -o "$HOME/Downloads/VoxPaste-0.2.0-x86_64.AppImage" \
-  https://github.com/jbraide/vox-paste/releases/download/v0.2.0/VoxPaste-0.2.0-x86_64.AppImage
+  https://github.com/jbraide/vox-paste-install/releases/download/v0.2.0/VoxPaste-0.2.0-x86_64.AppImage
 curl -L -o "$HOME/Downloads/VoxPaste-0.2.0-x86_64.AppImage.sha256" \
-  https://github.com/jbraide/vox-paste/releases/download/v0.2.0/VoxPaste-0.2.0-x86_64.AppImage.sha256
+  https://github.com/jbraide/vox-paste-install/releases/download/v0.2.0/VoxPaste-0.2.0-x86_64.AppImage.sha256
 ```
 
 Verify the checksum:
@@ -70,11 +71,11 @@ Check: the line must end in `OK`.
 
 ## 4. Install the launcher from the repository
 
-The launcher script needs the icon file and the script from the repository. Clone the repository:
+The launcher script and the icon are in the install repository. Clone it:
 
 ```bash
-git clone https://github.com/jbraide/vox-paste.git "$HOME/vox-paste"
-cd "$HOME/vox-paste"
+git clone https://github.com/jbraide/vox-paste-install.git "$HOME/vox-paste-install"
+cd "$HOME/vox-paste-install"
 node scripts/install-linux-launcher.mjs --appimage "$HOME/Downloads/VoxPaste-0.2.0-x86_64.AppImage"
 ```
 
