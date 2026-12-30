@@ -1,0 +1,76 @@
+{
+  "name": "vox-paste",
+  "productName": "VoxPaste",
+  "version": "0.2.0",
+  "private": true,
+  "description": "VoxPaste: desktop dictation with Groq or OpenRouter transcription and DeepSeek or OpenRouter cleanup.",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false",
+    "probe:wayland": "npm run build && electron out/main/probe.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dist": "npm run build && electron-builder --linux AppImage --x64",
+    "install-launcher": "node scripts/install-linux-launcher.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.voxpaste.app",
+    "productName": "VoxPaste",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "executableName": "vox-paste",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "synopsis": "VoxPaste desktop dictation with Groq or OpenRouter transcription and cleanup",
+      "description": "VoxPaste local desktop dictation with clipboard fallback, history, and settings.",
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "executableArgs": [
+        "--no-sandbox",
+        "--ozone-platform=x11"
+      ]
+    }
+  },
+  "desktopName": "vox-paste.desktop"
+}
